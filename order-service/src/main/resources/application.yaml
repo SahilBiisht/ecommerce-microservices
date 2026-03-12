@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: order-service
+
+server:
+  port: 8083
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/orderDb
+
+kafka:
+  bootstrap-servers: localhost:9092
+
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+  instance:
+    prefer-ip-address: true
+
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 5000
+        readTimeout: 5000
+        loggerLevel: basic
