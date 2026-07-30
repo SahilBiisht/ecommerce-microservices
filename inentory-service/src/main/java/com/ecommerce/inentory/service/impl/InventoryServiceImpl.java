@@ -25,7 +25,7 @@ public class InventoryServiceImpl implements InventoryService {
         inventory.setProductId(request.getProductId());
         int existing = inventory.getQuantity() == null ? 0 : inventory.getQuantity();
         inventory.setQuantity(existing + request.getQuantity());
-        int reservedQuantity = inventory.getReservedQuantity() ==null ? 20 : inventory.getReservedQuantity();
+        int reservedQuantity = inventory.getReservedQuantity() ==null ? inventory.getQuantity() - 5 : inventory.getReservedQuantity();
         inventory.setReservedQuantity(reservedQuantity);
         inventory.setUpdatedAt(LocalDateTime.now());
         repository.save(inventory);

@@ -29,13 +29,13 @@ public class PaymentController {
     {
         Payment payment = paymentService.getPayment(orderId);
         PaymentResponseDto response = modelMapper.map(payment , PaymentResponseDto.class);
-        return new ResponseEntity<>(response , HttpStatus.FOUND);
+        return new ResponseEntity<>(response , HttpStatus.OK);
     }
     @PostMapping("/process/{orderId}")
     public ResponseEntity<PaymentResponseDto>  processPayment(@PathVariable String orderId){
         Payment payment = paymentService.processPayment(orderId);
         PaymentResponseDto response =modelMapper.map(payment,PaymentResponseDto.class);
-        return new ResponseEntity<>(response , HttpStatus.FOUND);
+        return new ResponseEntity<>(response , HttpStatus.OK);
     }
 
 }

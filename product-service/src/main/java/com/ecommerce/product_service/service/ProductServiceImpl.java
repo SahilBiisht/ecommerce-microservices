@@ -24,7 +24,7 @@ public class ProductServiceImpl implements ProductService{
         product.setUpdatedAt(LocalDateTime.now());
         Product savedProduct = repository.save(product);
         cache.save(savedProduct);
-        return product;
+        return savedProduct;
     }
 
     @Override

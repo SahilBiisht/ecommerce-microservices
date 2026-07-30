@@ -9,14 +9,12 @@ import org.springframework.data.redis.connection.RedisConnectionFactory;
 import org.springframework.data.redis.core.RedisTemplate;
 import redis.embedded.RedisServer;
 
-import java.io.IOException;
-
 @Configuration
 public class RedisConfig {
     private RedisServer redisServer;
 
     @PostConstruct
-    public void startRedis() throws IOException {
+    public void startRedis()  {
         redisServer = new RedisServer(6379);
         redisServer.start();
     }

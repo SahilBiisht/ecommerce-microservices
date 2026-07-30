@@ -15,8 +15,7 @@ import java.util.Map;
 @Configuration
 public class KafkaProducerConfig {
     @Bean
-    public KafkaTemplate<String, PaymentProcessedEvent> kafkaTemplate(
-            ProducerFactory<String, PaymentProcessedEvent> producerFactory) {
+    public KafkaTemplate<String, PaymentProcessedEvent> kafkaTemplate(ProducerFactory<String, PaymentProcessedEvent> producerFactory) {
         return new KafkaTemplate<>(producerFactory);
     }
 

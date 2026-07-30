@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
+import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -18,6 +19,7 @@ public class ProductCacheServiceImpl  implements ProductCacheService{
     @Override
     public void save(Product product) {
         redisTemplate.opsForHash().put(KEY , product.getId() ,product);
+        redisTemplate.expire(KEY, Duration.ofMinutes(30));
     }
 
     @Override

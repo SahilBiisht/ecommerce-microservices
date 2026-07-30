@@ -9,6 +9,7 @@ import org.springframework.context.annotation.Bean;
 
 @SpringBootApplication
 @EnableFeignClients
+@EnableDiscoveryClient
 public class PaymentServiceApplication {
 	@Bean
 	public ModelMapper modelMapper() {

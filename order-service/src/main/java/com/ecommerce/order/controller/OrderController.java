@@ -47,7 +47,7 @@ public class OrderController {
         // Convert saved order back to OrderResponseDTO to return
         OrderResponse orderResponse = modelMapper.map(savedOrder ,OrderResponse.class);
 
-        return new ResponseEntity<>(orderResponse, HttpStatus.CREATED);
+        return new ResponseEntity<OrderResponse>(orderResponse, HttpStatus.CREATED);
     }
     @GetMapping("/get/{id}")
     public ResponseEntity<OrderResponse> getOrder(@PathVariable String id)

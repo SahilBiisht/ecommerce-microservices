@@ -12,7 +12,7 @@ public class InventoryEventProducer {
     private KafkaTemplate<String , Object> kafkaTemplate;
     public void sendStockLowEvent(String productId , Integer quantity)
     {
-       StockLowEvent stockLowEvent =new StockLowEvent();
+        StockLowEvent stockLowEvent =new StockLowEvent();
         stockLowEvent.setProductId(productId);
         stockLowEvent.setRemaining(quantity);
 //        kafkaTemplate.send("stock-low" , stockLowEvent);

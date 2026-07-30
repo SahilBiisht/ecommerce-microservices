@@ -16,7 +16,6 @@ import org.springframework.stereotype.Service;
                     payment.getPaymentMethod(),
                     payment.getStatus()
             );
-
             kafkaTemplate.send("payment-processed", event);
         }
     }

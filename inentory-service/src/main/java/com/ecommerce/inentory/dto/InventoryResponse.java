@@ -1,5 +1,8 @@
 package com.ecommerce.inentory.dto;
 
+import lombok.Data;
+
+@Data
 public class InventoryResponse {
     private String productId;
     private Integer quantity;
